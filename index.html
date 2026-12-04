@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="no-js">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="一个黑底暗红风格的个人简介单页：关于我、技能爱好、项目作品与联系方式。">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#050505">
+  <title>你来啦 · 个人简介</title>
+  <link rel="stylesheet" href="style.css">
+  <script>
+    /* 有 JS 时才启用滚动显现动效；无 JS 时内容仍然完整可见。 */
+    document.documentElement.classList.replace('no-js', 'js');
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#about">跳到主要内容</a>
+
+  <div class="page-glow" aria-hidden="true"></div>
+  <div class="scroll-progress" aria-hidden="true"><span id="scrollProgress"></span></div>
+
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="回到首屏">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span class="brand-copy">
+        <strong>个人主页</strong>
+        <small>PERSONAL PROFILE</small>
+      </span>
+    </a>
+    <div class="header-meta" aria-label="页面信息">
+      <span class="header-edition">PORTFOLIO / SELECTED</span>
+      <span class="availability"><i aria-hidden="true"></i>开放交流</span>
+    </div>
+  </header>
+
+  <nav class="chapter-nav" aria-label="页面章节">
+    <a href="#home" data-target="home" class="is-active">
+      <span class="chapter-index">00</span>
+      <span class="chapter-label">首屏</span>
+    </a>
+    <a href="#about" data-target="about">
+      <span class="chapter-index">01</span>
+      <span class="chapter-label">关于我</span>
+    </a>
+    <a href="#skills" data-target="skills">
+      <span class="chapter-index">02</span>
+      <span class="chapter-label">技能爱好</span>
+    </a>
+    <a href="#projects" data-target="projects">
+      <span class="chapter-index">03</span>
+      <span class="chapter-label">项目作品</span>
+    </a>
+    <a href="#contact" data-target="contact">
+      <span class="chapter-index">04</span>
+      <span class="chapter-label">联系方式</span>
+    </a>
+  </nav>
+
+  <main>
+    <!-- ============================================================
+         00 / 首屏
+         可改：标题「你来啦」和下面两行短句。
+         滚轮会从这里直接进入「关于我」。
+         ============================================================ -->
+    <section class="section hero" id="home" aria-labelledby="hero-title">
+      <div class="hero-orbit" aria-hidden="true"></div>
+      <div class="hero-rule" aria-hidden="true"></div>
+      <span class="hero-watermark" aria-hidden="true">00</span>
+
+      <div class="shell hero-shell">
+        <div class="hero-top">
+          <p class="eyebrow">
+            <span class="eyebrow-line" aria-hidden="true"></span>
+            HELLO, STRANGER
+            <span class="eyebrow-index">/ 00</span>
+          </p>
+          <p class="hero-location">BASED IN <span>[ 成都 ]</span></p>
+        </div>
+
+        <div class="hero-center">
+          <h1 class="hero-title" id="hero-title">
+            <span class="hero-title-text">你来啦</span><span class="hero-cursor" aria-hidden="true"></span>
+          </h1>
+          <p class="hero-reflection" aria-hidden="true">WELCOME</p>
+        </div>
+
+        <div class="hero-bottom">
+          <div class="hero-intro">
+            <p class="hero-lead">既然来了，就好好认识一下吧。</p>
+            <p class="hero-desc">这里记录我和我正在做的事，<br>以及那些让你感到眼睛发亮的东西。</p>
+          </div>
+
+          <a class="scroll-cue" href="#about" aria-label="向下滚动，进入关于我">
+            <span class="scroll-mouse" aria-hidden="true"><span></span></span>
+            <span class="scroll-copy">
+              <strong>SCROLL DOWN</strong>
+              <small>向下滚动 · 关于我</small>
+            </span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         01 / 关于我
+         可改：红框里的姓名、介绍文字、坐标 / 身份 / 状态。
+         头像直接替换 assets/avatar.jpg 即可，建议竖图（4:5）。
+         ============================================================ -->
+    <section class="section about" id="about" aria-labelledby="about-title">
+      <span class="section-ghost" aria-hidden="true">01</span>
+      <div class="shell">
+        <header class="section-header" data-reveal>
+          <p class="section-kicker"><span>01</span>ABOUT ME</p>
+          <div class="section-heading-row">
+            <h2 class="section-title" id="about-title">关于<span class="accent">我</span></h2>
+            <p class="section-note">人生如逆旅<br>我亦是行人</p>
+          </div>
+        </header>
+
+        <div class="about-layout">
+          <figure class="portrait-card" data-reveal style="--delay: 90ms">
+            <div class="portrait-frame">
+              <img src="assets/avatar.jpg" alt="个人头像" width="800" height="1000">
+              <span class="portrait-tag">PORTRAIT / 01</span>
+              <span class="portrait-dot" aria-hidden="true"></span>
+            </div>
+            <figcaption>
+              <span>ME, PROBABLY</span>
+              <span>PHOTO / 01</span>
+            </figcaption>
+          </figure>
+
+          <!-- 关于我文案：直接修改这一块 -->
+          <article class="ink-box about-copy" data-reveal style="--delay: 180ms">
+            <div class="box-meta">
+              <span>PROFILE / 01</span>
+              <span>ABOUT ME</span>
+            </div>
+            <h3>你好，我是<em>[ 单云飞 ]</em>.</h3>
+            <p class="about-text">
+              莫愁前路无知己 天下谁人不识君 <br>  
+             你看到的  不止眼前的我
+            </p>
+            <p class="about-text muted">
+              
+            </p>
+
+            <dl class="about-facts">
+              <div>
+                <dt>坐标</dt>
+                <dd> 成都市郫都区 </dd>
+              </div>
+              <div>
+                <dt>身份</dt>
+                <dd> 大学生 </dd>
+              </div>
+              <div>
+                <dt>状态</dt>
+                <dd><span class="online-dot" aria-hidden="true"></span>被期末作业打败</dd>
+              </div>
+            </dl>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         02 / 技能爱好
+         可改：左侧三条技能、右侧四格爱好。
+         ============================================================ -->
+    <section class="section skills" id="skills" aria-labelledby="skills-title">
+      <span class="section-ghost" aria-hidden="true">02</span>
+      <div class="shell">
+        <header class="section-header" data-reveal>
+          <p class="section-kicker"><span>02</span>SKILLS &amp; LIKES</p>
+          <div class="section-heading-row">
+            <h2 class="section-title" id="skills-title">技能<span class="accent">与</span>爱好</h2>
+            <p class="section-note">粗缯大布裹生涯<br>腹有诗书气自华</p>
+          </div>
+        </header>
+
+        <div class="skills-layout">
+          <article class="ink-box skills-panel" data-reveal style="--delay: 90ms">
+            <div class="box-meta">
+              <span>CAPABILITIES / 技能</span>
+              <span>01 — 03</span>
+            </div>
+
+            <!-- 修改技能名称与说明 -->
+            <ol class="skill-list">
+              <li class="skill-item">
+                <span class="skill-no">01</span>
+                <span class="skill-main">
+                  <strong>领导和管理</strong>
+                  <small>团队协作 / 资源协调 / 敏捷思维</small>
+                </span>
+                <span class="skill-tag">BUILD</span>
+              </li>
+              <li class="skill-item">
+                <span class="skill-no">02</span>
+                <span class="skill-main">
+                  <strong>网页设计 &amp; 开发</strong>
+                  <small>HTML / CSS / JavaScript</small>
+                </span>
+                <span class="skill-tag">DESIGN</span>
+              </li>
+              <li class="skill-item">
+                <span class="skill-no">03</span>
+                <span class="skill-main">
+                  <strong>内容表达</strong>
+                  <small>写作 / 摄影 / 看到新世界</small>
+                </span>
+                <span class="skill-tag">STORY</span>
+              </li>
+            </ol>
+
+            <p class="panel-footnote">苟日新 日日新 又日新</p>
+          </article>
+
+          <article class="ink-box hobbies-panel" data-reveal style="--delay: 180ms">
+            <div class="box-meta">
+              <span>OFF DUTY / 爱好</span>
+              <span>SLOW LIFE</span>
+            </div>
+
+            <!-- 修改爱好名称与一句描述 -->
+            <div class="hobby-grid">
+              <div class="hobby-item">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path d="M4 8.5h3l1.4-2h7.2L17 8.5h3v9H4zM12 16a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"/>
+                </svg>
+                <span class="hobby-no">L—01</span>
+                <h3>看电影</h3>
+                <p>在30帧的定格中，我有了第二次生命</p>
+              </div>
+              <div class="hobby-item">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path d="M5 4.5h6.5A2.5 2.5 0 0 1 14 7v12.5a2.5 2.5 0 0 0-2.5-2.5H5zM19 4.5h-3.5A2.5 2.5 0 0 0 13 7v12.5a2.5 2.5 0 0 1 2.5-2.5H19z"/>
+                </svg>
+                <span class="hobby-no">L—02</span>
+                <h3>阅读</h3>
+                <p>读一本好书，就是和许多高尚的人谈话</p>
+              </div>
+              <div class="hobby-item">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path d="M4 15v-3a8 8 0 0 1 16 0v3M4 15a2 2 0 0 0 2 2h1v-4H6a2 2 0 0 0-2 2ZM20 15a2 2 0 0 1-2 2h-1v-4h1a2 2 0 0 1 2 2ZM18 17c0 2-2 3-4 3"/>
+                </svg>
+                <span class="hobby-no">L—03</span>
+                <h3>摄影</h3>
+                <p>生活太苦了，所以留住些欢乐吧</p>
+              </div>
+              <div class="hobby-item">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path d="M9 20V8.5a3 3 0 0 1 6 0V20M5 20h14M7 12h10M7 16h10"/>
+                </svg>
+                <span class="hobby-no">L—04</span>
+                <h3>健身</h3>
+                <p>欲文明其精神，先自野蛮其体魄</p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         03 / 项目作品
+         可改：项目名称、介绍、标签、链接，以及 assets/project-01.png。
+         下方两条是预留项目位，可继续复制 .project-row 增加。
+         ============================================================ -->
+    <section class="section projects" id="projects" aria-labelledby="projects-title">
+      <span class="section-ghost" aria-hidden="true">03</span>
+      <div class="shell">
+        <header class="section-header" data-reveal>
+          <p class="section-kicker"><span>03</span>SELECTED WORK</p>
+          <div class="section-heading-row">
+            <h2 class="section-title" id="projects-title">项目<span class="accent">作品</span></h2>
+            <p class="section-note">要看到成绩<br>要看到光明<br>要提高我们的勇气</p>
+          </div>
+        </header>
+
+        <article class="featured-project" data-reveal style="--delay: 90ms">
+          <figure class="project-visual">
+            <img src="assets/project-01.png" alt="项目「留白」封面" width="1400" height="900" loading="lazy">
+            <span class="project-visual-tag">FEATURED / 01</span>
+            <span class="project-visual-cross" aria-hidden="true"></span>
+          </figure>
+
+          <div class="ink-box project-copy">
+            <div class="box-meta">
+              <span>PROJECT / 01</span>
+              <span>你所看到的</span>
+            </div>
+            <h3>「软件」<em> 学习生活管理器</em></h3>
+            <p>
+              学习生活管理器是一款面向学生群体的个人学习与生活规划应用，旨在帮助用户科学安排时间、管理日常任务、制定长期目标。软件集成任务管理、周期计划、习惯打卡、日历视图和学习复盘等功能，通过任务追踪与数据统计，帮助用户了解自身时间分配和计划执行情况，逐步培养良好的学习习惯，提高时间管理能力与学习效率。
+            </p>
+            <ul class="project-tags" aria-label="项目标签">
+              <li>效率</li>
+              <li>生活</li>
+              <li>规划</li>
+            </ul>
+            <a class="project-link" href="#contact">
+              试试这个工具
+              <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </article>
+
+        <div class="project-list" data-reveal style="--delay: 180ms">
+          <!-- 第二个项目 -->
+          <a class="project-row" href="#contact">
+            <span class="project-row-no">02</span>
+            <span class="project-row-title">王国不亡<em>小游戏</em></span>
+            <span class="project-row-type">WEB / VISUAL</span>
+            <span class="project-row-arrow" aria-hidden="true">↗</span>
+          </a>
+          <!-- 第三个项目 -->
+          <a class="project-row" href="#contact">
+            <span class="project-row-no">03</span>
+            <span class="project-row-title">山水相依<em>精选图片</em></span>
+            <span class="project-row-type">IDEA / MORE</span>
+            <span class="project-row-arrow" aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         04 / 联系方式
+         可改：邮箱要同时修改 mailto 和显示文字；社交账号按需补链接。
+         复制按钮会自动读取邮箱，不需要另外改 JS。
+         ============================================================ -->
+    <section class="section contact" id="contact" aria-labelledby="contact-title">
+      <span class="contact-ghost" aria-hidden="true">HELLO</span>
+      <div class="shell">
+        <header class="section-header" data-reveal>
+          <p class="section-kicker"><span>04</span>CONTACT</p>
+          <div class="section-heading-row">
+            <h2 class="section-title" id="contact-title">保持<span class="accent">联系</span></h2>
+            <p class="section-note">天生我材必有用 <br>千金散尽还复来</p>
+          </div>
+        </header>
+
+        <div class="contact-layout">
+          <div class="contact-statement" data-reveal style="--delay: 90ms">
+            <p class="contact-overline">NICE TO MEET YOU</p>
+            <p class="contact-big">下次见，<br>或者<span class="accent">现在就聊</span>。</p>
+            <p class="contact-desc">
+              五湖四海皆为客，不敢绝弦别子期。无论是交流还是学习我都欢迎大家找我留言对话。一句「你好」撬开缘分的大门。
+            </p>
+          </div>
+
+          <div class="ink-box contact-card" data-reveal style="--delay: 180ms">
+            <div class="box-meta">
+              <span>CONTACT / 04</span>
+              <span>OPEN TO TALK</span>
+            </div>
+
+            <p class="field-label">EMAIL</p>
+            <div class="email-row">
+              <a class="contact-email" href="mailto:3139208708@qq.com">3139208708@qq.com</a>
+              <button class="copy-button" type="button" id="copyEmail">
+                <span>复制邮箱</span>
+                <span class="copy-feedback" id="copyFeedback" role="status" aria-live="polite"></span>
+              </button>
+            </div>
+
+            <div class="contact-divider" aria-hidden="true"></div>
+
+            <p class="field-label">ELSEWHERE</p>
+            <!-- 把这些 span 换成 <a href="你的链接" target="_blank" rel="noreferrer"> 即可 -->
+            <ul class="social-list">
+              <!-- GitHub -->
+              <li>
+                <span class="social-name">GitHub</span>
+                <span class="social-handle">
+                  <a href="https://github.com/YUNFEIDAN" target="_blank" rel="noreferrer">https://github.com/YUNFEIDAN</a>
+                </span>
+              </li>
+
+              <!-- 抖音 -->
+              <li>
+                <span class="social-name">抖音</span>
+                <span class="social-handle">45010499132</span>
+              </li>
+
+              <!-- 微信 -->
+              <li>
+                <span class="social-name">微信</span>
+                <span class="social-handle">f007ei</span>
+              </li>
+            </ul>
+
+            <p class="contact-availability">
+              <span class="online-dot" aria-hidden="true"></span>
+              目前在中国 · 接受远程交流
+            </p>
+          </div>
+        </div>
+
+        <footer class="site-footer">
+          <p>© <span id="currentYear">2025</span> [ 高山仰止 ]</p>
+          <p>DESIGNED &amp; BUILT WITH CARE</p>
+          <a href="#home" class="back-to-top">回到顶部 <span aria-hidden="true">↑</span></a>
+        </footer>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
