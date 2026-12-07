@@ -39,14 +39,10 @@ python -m http.server 8000
 
 ---
 
-## 修改内容
-
-所有文案都集中在 `index.html`，每个章节前都写了注释，搜索章节名旁边的中文提示即可。
-
 ### 首屏
 
 - 标题：里的「你来啦」。
-- 下方短句：既然来了，就好好认识一下吧。  <br>这里记录我和我正在做的事，<br>以及那些让你感到眼睛发亮的东西。。
+- 下方短句：既然来了，就好好认识一下吧。  <br>这里记录我和我正在做的事，<br>以及那些让你感到眼睛发亮的东西。
 - 改坐标： 成都 
 - 首屏标题颜色由 `style.css` 中的 `--cyan` 控制。
 
@@ -55,38 +51,26 @@ python -m http.server 8000
 - 红框里的姓名、介绍和三个信息项，都在 `<article class="ink-box about-copy">` 内。
 - 你的名字:单云飞  你的城市：成都市郫都区 职业：大学生
 - 头像 `assets/avatar.jpg`。建议使用 **4:5 竖图**（例如 800 × 1000），会自动裁切为同样的框。
-- 同时修改 `img` 的 `alt` 文字。
 
 ### 技能爱好
 
 - 三条技能：`.skill-list` 中的 `.skill-item`。
 - 四个爱好：`.hobby-grid` 中的 `.hobby-item`。
-- 每条只保留一句短描述会更清爽
+- 每条只保留一句短描述更清爽
 
 ### 项目作品
 
 - 主项目封面： `assets/project-01.png`，建议 16:10 或 4:3；文件名可改，但要同步修改 `img` 的 `src`。
 - 主项目文案：`.project-copy` 内的标题、段落和 `.project-tags` 标签。
-- 按钮链接：把 `.project-link` 的 `href="#contact"` 改成真实项目地址。
-- 「项目名称待补充」两条：复制或修改 `.project-row` 即可继续添加，把 `href` 指向真实页面。
-- 也可以删除下方不需要的空项目位，只保留主项目。
 
 ### 联系方式
 
 - 邮箱需要同时修改两处：
-  1. `a.contact-email` 的 `href`：`mailto:hello@example.com`
-  2. 同一个链接的显示文字：`hello@example.com`
+  1. `a.contact-email` 的 `href`：`mailto:3139208708@qq.com`
+  2. 同一个链接的显示文字：`3139208708@qq.com`
 
   复制按钮会自动读取 `href` 里的邮箱，因此不需要再改 JavaScript。
-- GitHub、即刻 / 小红书、微信目前是纯文本占位。需要跳转时，把对应的 `<span class="social-name">…</span>` 包成链接，例如：
-
-  ```html
-  <li>
-    <a class="social-name" href="https://github.com/yourname" target="_blank" rel="noreferrer">GitHub</a>
-    <span class="social-handle">@yourname</span>
-  </li>
-  ```
-
+- GitHub是链接跳转，抖音、微信是纯文本占位。
 - 页脚年份由 JavaScript 自动更新，无需每年手动改。
 
 ---
@@ -129,9 +113,3 @@ python -m http.server 8000
 - 面向现代 Chrome / Edge / Firefox / Safari。
 - 使用 `svh`、`aspect-ratio`、`IntersectionObserver` 和 CSS 变量；过旧的浏览器会退化为可读的普通页面。
 - 所有图片、图标和字体都不来自网络请求。
-
----
-
-## 说明
-
-`assets/avatar.jpg` 与 `assets/project-01.png` 是为这个模板生成的本地占位图，可以自由替换成你的照片与作品截图。替换后建议同时更新 `index.html` 中的 `alt` 文字。
