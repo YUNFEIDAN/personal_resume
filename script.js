@@ -121,33 +121,205 @@
     revealItems.forEach((item) => revealObserver.observe(item));
   }
 
-  /* ---------- 桌面端暗红光标微光 ---------- */
-  const glow = document.querySelector('.page-glow');
+  /* ---------- 青蓝色鼠标浮光 ---------- */
+  const glowCanvas = document.getElementById('cursorGlow');
+  const glowContext = glowCanvas ? glowCanvas.getContext('2d') : null;
+  const trailCanvas = document.createElement('canvas');
+  const trailContext = trailCanvas.getContext('2d');
 
-  if (glow && finePointer.matches && !prefersReducedMotion.matches) {
-    document.body.classList.add('has-pointer');
-
-    let pointerTicking = false;
-    let pointerX = 0;
-    let pointerY = 0;
-
-    const paintGlow = () => {
-      glow.style.setProperty('--mx', `${pointerX}px`);
-      glow.style.setProperty('--my', `${pointerY}px`);
-      pointerTicking = false;
+  if (glowCanvas && glowContext && trailContext && finePointer.matches && !prefersReducedMotion.matches) {
+    const motion = {
+      x: window.innerWidth / 2,
+      y: window.innerHeight / 2,
+      targetX: window.innerWidth / 2,
+      targetY: window.innerHeight / 2
     };
 
-    window.addEventListener(
-      'pointermove',
-      (event) => {
-        pointerX = event.clientX;
-        pointerY = event.clientY;
-        if (pointerTicking) return;
-        pointerTicking = true;
-        window.requestAnimationFrame(paintGlow);
-      },
-      { passive: true }
-    );
+    let pixelRatio = 1;
+    let hasTrail = false;
+    let trailX = 0;
+    let trailY = 0;
+    let idleTime = 0;
+    let trailCleared = false;
+    let active = false;
+    let frameId = 0;
+    let lastFrame = 0;
+
+    const resize = () => {
+      pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+      const width = Math.max(1, Math.round(window.innerWidth * pixelRatio));
+      const height = Math.max(1, Math.round(window.innerHeight * pixelRatio));
+
+      if (glowCanvas.width !== width || glowCanvas.height !== height) {
+        glowCanvas.width = width;
+        glowCanvas.height = height;
+        trailCanvas.width = width;
+        trailCanvas.height = height;
+        hasTrail = false;
+      }
+    };
+
+    const stop = () => {
+      active = false;
+      document.body.classList.remove('has-pointer');
+      if (frameId) window.cancelAnimationFrame(frameId);
+      frameId = 0;
+    };
+
+    const start = () => {
+      if (frameId) return;
+      lastFrame = 0;
+      frameId = window.requestAnimationFrame(paint);
+    };
+
+    const paint = (now) => {
+      const elapsed = lastFrame ? Math.min(48, now - lastFrame) : 16.67;
+      const frameScale = elapsed / 16.67;
+      lastFrame = now;
+
+      // 平滑追随鼠标，留一点“浮光”跟不上手的余韵
+      const ease = 1 - Math.pow(0.68, frameScale);
+      motion.x += (motion.targetX - motion.x) * ease;
+      motion.y += (motion.targetY - motion.y) * ease;
+
+      const x = motion.x * pixelRatio;
+      const y = motion.y * pixelRatio;
+      const time = now * 0.001;
+      const breath = 0.5 + 0.5 * Math.sin(time * 1.9);
+      const driftX = Math.sin(time * 0.85) * 2.4 * pixelRatio;
+      const driftY = Math.cos(time * 1.1) * 2.4 * pixelRatio;
+
+      // 1. 拖尾层：先整体淡出，再补上当前这一段光线
+      trailContext.globalCompositeOperation = 'destination-out';
+      trailContext.fillStyle = `rgba(0, 0, 0, ${Math.min(0.35, 1 - Math.pow(0.96, frameScale))})`;
+      trailContext.fillRect(0, 0, trailCanvas.width, trailCanvas.height);
+
+      if (!hasTrail) {
+        trailX = x;
+        trailY = y;
+        hasTrail = true;
+      }
+
+      const moved = Math.hypot(x - trailX, y - trailY) > 0.35;
+
+      if (moved) {
+        idleTime = 0;
+        trailCleared = false;
+
+        trailContext.globalCompositeOperation = 'lighter';
+        trailContext.lineCap = 'round';
+        trailContext.lineJoin = 'round';
+
+        trailContext.beginPath();
+        trailContext.moveTo(trailX, trailY);
+        trailContext.lineTo(x, y);
+        trailContext.strokeStyle = `rgba(0, 255, 255, ${0.028 + breath * 0.012})`;
+        trailContext.lineWidth = (22 + breath * 10) * pixelRatio;
+        trailContext.stroke();
+
+        trailContext.beginPath();
+        trailContext.moveTo(trailX, trailY);
+        trailContext.lineTo(x, y);
+        trailContext.strokeStyle = `rgba(130, 255, 255, ${0.085 + breath * 0.03})`;
+        trailContext.lineWidth = 2.6 * pixelRatio;
+        trailContext.stroke();
+
+        const puffRadius = (44 + breath * 8) * pixelRatio;
+        const puff = trailContext.createRadialGradient(x, y, 0, x, y, puffRadius);
+        puff.addColorStop(0, 'rgba(0, 255, 255, 0.08)');
+        puff.addColorStop(0.5, 'rgba(0, 215, 255, 0.03)');
+        puff.addColorStop(1, 'rgba(0, 180, 255, 0)');
+        trailContext.fillStyle = puff;
+        trailContext.beginPath();
+        trailContext.arc(x, y, puffRadius, 0, Math.PI * 2);
+        trailContext.fill();
+      } else {
+        // 光晕熄灭后清掉残余像素：拖尾会慢慢淡出，但不会永久留在画布上。
+        idleTime += elapsed;
+        if (idleTime > 1600 && !trailCleared) {
+          trailContext.clearRect(0, 0, trailCanvas.width, trailCanvas.height);
+          trailCleared = true;
+        }
+      }
+
+      trailX = x;
+      trailY = y;
+
+      // 2. 合成拖尾，再叠加中心呼吸光晕
+      glowContext.globalCompositeOperation = 'source-over';
+      glowContext.clearRect(0, 0, glowCanvas.width, glowCanvas.height);
+      glowContext.drawImage(trailCanvas, 0, 0);
+
+      glowContext.globalCompositeOperation = 'lighter';
+      const glowX = x + driftX;
+      const glowY = y + driftY;
+      const glowRadius = (178 + breath * 34) * pixelRatio;
+      const glow = glowContext.createRadialGradient(glowX, glowY, 0, glowX, glowY, glowRadius);
+      glow.addColorStop(0, `rgba(165, 255, 255, ${0.34 + breath * 0.04})`);
+      glow.addColorStop(0.08, `rgba(80, 255, 255, ${0.21 + breath * 0.03})`);
+      glow.addColorStop(0.28, 'rgba(0, 240, 255, 0.085)');
+      glow.addColorStop(0.62, 'rgba(0, 205, 255, 0.03)');
+      glow.addColorStop(1, 'rgba(0, 170, 255, 0)');
+      glowContext.fillStyle = glow;
+      glowContext.beginPath();
+      glowContext.arc(glowX, glowY, glowRadius, 0, Math.PI * 2);
+      glowContext.fill();
+
+      const coreRadius = (8 + breath * 2.5) * pixelRatio;
+      const core = glowContext.createRadialGradient(x, y, 0, x, y, coreRadius * 3);
+      core.addColorStop(0, 'rgba(185, 255, 255, 0.3)');
+      core.addColorStop(0.3, `rgba(0, 245, 255, ${0.13 + breath * 0.04})`);
+      core.addColorStop(1, 'rgba(0, 220, 255, 0)');
+      glowContext.fillStyle = core;
+      glowContext.beginPath();
+      glowContext.arc(x, y, coreRadius * 3, 0, Math.PI * 2);
+      glowContext.fill();
+
+      frameId = window.requestAnimationFrame(paint);
+    };
+
+    const handlePointerMove = (event) => {
+      if (event.pointerType === 'touch') return;
+
+      if (!active) {
+        motion.x = event.clientX;
+        motion.y = event.clientY;
+        trailContext.clearRect(0, 0, trailCanvas.width, trailCanvas.height);
+        hasTrail = false;
+        idleTime = 0;
+        trailCleared = false;
+        active = true;
+        document.body.classList.add('has-pointer');
+      }
+
+      motion.targetX = event.clientX;
+      motion.targetY = event.clientY;
+      start();
+    };
+
+    const handlePointerLeave = () => {
+      stop();
+    };
+
+    resize();
+    window.addEventListener('resize', resize, { passive: true });
+    window.addEventListener('pointermove', handlePointerMove, { passive: true });
+    window.addEventListener('mouseout', (event) => {
+      if (!event.relatedTarget) handlePointerLeave();
+    });
+    window.addEventListener('blur', handlePointerLeave);
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) {
+        if (frameId) window.cancelAnimationFrame(frameId);
+        frameId = 0;
+        return;
+      }
+
+      if (active) {
+        start();
+      }
+    });
   }
 
   /* ---------- 复制邮箱 ---------- */
