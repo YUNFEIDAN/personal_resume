@@ -24,19 +24,8 @@ wo/
     ├── avatar.jpg
     └── project-01.png
 ```
-
-## 预览
-
-直接双击 `index.html` 即可浏览。
-
-如果希望「复制邮箱」按钮在所有浏览器里都使用 Clipboard API，建议在项目目录启动一个本地静态服务器：
-
-```bash
-python -m http.server 8000
-```
-
-然后打开 <http://localhost:8000>。复制按钮在没有安全上下文时会自动退回旧式复制方式。
-
+## 技术栈
+HTML、CSS、JavaScript、Nginx、Git  
 ---
 
 ### 首屏
